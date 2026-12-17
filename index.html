@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Dârü'l-Store</title>
+<meta name="description" content="Dârü'l-Store: üyeliksiz ve ücretsiz Android uygulamaları.">
+<style>
+:root{--accent:#e8c27a;--ink:#e8c27a;--on:#1b1408;--bg:#08090d;--panel:#12131a;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--text:#f4f2ee;--muted:#a9a9b8;--grad:linear-gradient(135deg,color-mix(in srgb,var(--accent),#fff 30%),var(--accent))}
+:root[data-mode=light]{--bg:#f7f5f1;--panel:#fff;--card:rgba(255,255,255,.8);--line:rgba(20,20,30,.13);--text:#17171d;--muted:#565665}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark;scroll-padding-top:90px}html[data-mode=light]{color-scheme:light}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 500px at 8% 0,color-mix(in srgb,var(--accent) 24%,transparent),transparent),radial-gradient(600px 500px at 100% 30%,color-mix(in srgb,var(--accent) 14%,transparent),transparent)}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;padding-bottom:20px}
+.brand{font-weight:800;letter-spacing:.14em}.brand span{color:var(--ink)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
+header{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:64px}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--ink)}
+.lead{color:var(--muted);max-width:480px;margin:20px 0 28px;font-size:1.1rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 22px;border-radius:999px;text-decoration:none;display:inline-block;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.gold{background:var(--grad);color:var(--on);border:0;font-weight:700}
+button:disabled{opacity:.55;cursor:default;transform:none}
+.feature{border:1px solid var(--line);border-radius:28px;padding:32px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 20%,transparent),var(--card));box-shadow:0 30px 80px rgba(0,0,0,.28);text-align:center;position:relative;overflow:hidden}
+.feature small{color:var(--ink);letter-spacing:.15em}
+.feature .icon{width:96px;height:96px;font-size:2.6rem;margin:20px 0}
+.icon{width:64px;height:64px;flex:none;border-radius:28%;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,var(--a),var(--b))}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+input{flex:1 1 240px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px 20px}
+.tools button[aria-pressed=true]{background:var(--grad);color:var(--on);border-color:transparent;font-weight:700}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:22px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.top{display:flex;gap:16px;align-items:center}
+.meta{color:var(--muted);font-size:.85rem}
+.card p{color:var(--muted);margin:16px 0;min-height:52px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+section{padding-top:56px}h2{font-size:1.8rem;letter-spacing:-.02em}
+.steps{display:grid;gap:18px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.steps div{border-top:2px solid var(--ink);padding-top:14px;color:var(--muted)}.steps b{display:block;color:var(--text)}
+dialog{margin:auto;width:min(520px,92vw);border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--text);padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+dialog ul{margin:14px 0 20px 20px;color:var(--muted)}
+code{display:block;word-break:break-all;color:var(--muted);font-size:.8rem;margin-bottom:20px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:28px;padding-bottom:36px;color:var(--muted);text-align:center}
+@media(max-width:780px){header{grid-template-columns:1fr;padding-top:24px}nav a{margin-left:10px;font-size:.85rem}.brand{font-size:.9rem}}
+
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
+.bar nav{padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.04em;font-size:1.15rem;color:var(--text);text-decoration:none}
+.brand svg{width:30px;height:30px;fill:var(--ink)}
+.navr{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.navr button{padding:7px 14px;font-size:.9rem}
+.feature .icon{margin:22px auto;box-shadow:0 18px 45px rgba(0,0,0,.35);animation:float 5s ease-in-out infinite}
+.feature .lead{margin:8px auto 22px}
+.star{position:absolute;width:420px;height:420px;left:calc(50% - 210px);top:-90px;fill:none;stroke:var(--ink);stroke-width:.4;opacity:.3;animation:spin 80s linear infinite;pointer-events:none}
+.feature>*:not(.star){position:relative}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{margin-top:30px;max-width:520px;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:6px 18px 18px 6px;background:var(--card);backdrop-filter:blur(10px)}
+.note p{color:var(--muted)}.note footer{margin:10px 0 0;padding:0;border:0;text-align:left;color:var(--ink);font-weight:600}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.swatches button{aspect-ratio:1;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}
+.swatches button[aria-pressed=true]{outline:3px solid var(--text);outline-offset:2px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+input[type=color]{width:64px;height:44px;border:0;background:none;cursor:pointer}
+input[type=range]{width:100%;height:14px;border-radius:99px;appearance:none;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,magenta,red)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #222}
+details{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin-top:8px}
+#toast{width:max-content;max-width:90vw;text-align:center;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--grad);color:var(--on);padding:10px 20px;border-radius:99px;font-weight:700;z-index:9}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:780px){.links{display:none}}
+#progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:10;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.eyebrow{display:block;color:var(--ink);letter-spacing:.2em;font-size:.78rem;font-weight:700;margin-bottom:14px}
+.card,.feature,details,.steps div{backdrop-filter:blur(12px)}
+.card{display:flex;flex-direction:column;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}.card p{flex:1}
+.card .icon{transition:transform .3s}.card:hover .icon{transform:scale(1.07)}
+.steps div{border:1px solid var(--line);border-top:2px solid var(--ink);background:var(--card);border-radius:4px 4px 18px 18px;padding:18px}
+select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.82rem;color:var(--ink)}
+dialog{max-height:88vh;overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:pop .25s ease}
+dialog h3{margin-top:16px;font-size:1rem}
+dialog ul{margin-top:6px}
+.sha{margin:16px 0;padding:14px;border:1px dashed var(--line);border-radius:14px}.sha code{margin:0 0 10px}
+details summary{list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ink);font-size:1.3rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:pop .3s ease}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+.contact a{color:var(--ink);font-size:1.15rem;overflow-wrap:anywhere}
+.dock{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:780px){
+.dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:6;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(16px)}
+.dock a{color:var(--muted);text-decoration:none;text-align:center;font-size:.8rem;padding:6px 0;border-radius:14px}
+.dock a span{display:block;font-size:1.15rem}
+body{padding-bottom:84px}#toast{bottom:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="bar"><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 64 16h20v20l14 14-14 14v20H64L50 98 36 84H16V64L2 50 16 36V16h20z"/></svg>Dârü'l-Store</a>
+<div class="navr"><span class="links"><a href="#uygulamalar">Uygulamalar</a><a href="#indirme">İndirme</a><a href="#kurulum">Kurulum</a><a href="#sorular">Sorular</a><a href="#iletisim">İletişim</a></span>
+<button id="theme">🎨 Renk</button><button id="mode" aria-label="Açık veya koyu mod">☀️</button></div></nav></div>
+<header class="wrap" id="top">
+<div><span class="eyebrow">DÂRÜ'L-STORE · UYGULAMA EVİ</span><h1>Özenle geliştirilen <em>seçkin uygulamalar.</em></h1>
+<p class="lead">Android uygulamalarımı incele ve doğrudan geliştiricisinden indir.</p>
+<a class="btn gold" href="#uygulamalar">Mağazayı keşfet</a><blockquote class="note"><p>Bu uygulamalar için senden ne üyelik, ne hesap, ne de ücret istiyorum. Al, kullan, faydasını gör. Gönlünden koparsa geliştiricisine sadece bir hayır dua et; bu bana yeter.</p><footer>Allah razı olsun.</footer></blockquote></div>
+<div class="feature"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-30-30H30V30H-30zM0-42 42 0 0 42-42 0z"/><circle r="30"/><circle r="42"/><circle r="49"/></svg><small>ÖNE ÇIKAN</small><div class="icon" style="--a:#7b5cff;--b:#3b2a9e">📝</div><h2>Örnek Notlar</h2><p class="lead">Fikirlerini hızlıca kaydet ve düzenle.</p><button id="see">Detayları gör</button></div>
+</header>
+<main class="wrap">
+<h2 id="uygulamalar">Uygulamalar</h2>
+<div class="tools"><input id="q" type="search" placeholder="Uygulama ara..." aria-label="Uygulama ara"><div id="cats" class="row" role="group" aria-label="Kategoriler"></div><select id="sort" aria-label="Sıralama"><option value="featured">Öne Çıkan</option><option value="new">Yeni Eklenen</option><option value="name">İsme Göre</option></select></div>
+<div id="grid" class="grid"></div>
+<p id="empty" class="meta" hidden>Aramana uygun uygulama bulunamadı.</p>
+<section id="indirme"><h2>GitHub'dan nasıl indirilir?</h2><p class="meta">İndirmek için GitHub hesabı açmana gerek yok.</p><div class="steps">
+<div><b>1. Butona dokun</b>Uygulamanın "APK indir" butonuna dokun, indirme başlar.</div>
+<div><b>2. Ya da sürümler sayfasını aç</b>GitHub sayfasında "Assets" başlığını bul. Kapalıysa üstüne dokunup aç.</div>
+<div><b>3. APK'yı seç</b>Sonu ".apk" ile biten dosyaya dokun. "Source code" dosyaları uygulama değildir.</div>
+<div><b>4. İndirileni aç</b>Bildirimlerden veya "Dosyalar" uygulamasının İndirilenler klasöründen aç.</div></div>
+<p style="margin-top:20px"><a class="btn" id="releases" rel="noopener noreferrer" hidden>GitHub sürümler sayfası</a></p></section>
+<section id="kurulum"><h2>Nasıl kurulur?</h2><div class="steps">
+<div><b>1. İndir</b>Uygulamanın APK dosyasını telefonuna indir.</div>
+<div><b>2. İzin ver</b>Android sorarsa bu kaynak için yükleme izni ver, kurulumdan sonra kapat.</div>
+<div><b>3. Kur</b>Dosyayı aç ve Yükle'ye dokun.</div></div></section>
+<section id="sorular"><h2>Sık sorulanlar</h2>
+<details name="sss"><summary>Üyelik veya ödeme var mı?</summary><p>Hayır. Üyelik, hesap ve ücret yok. Faydasını görürsen bir hayır duan en güzel karşılıktır.</p></details>
+<details name="sss"><summary>APK kurmak güvenli mi?</summary><p>APK'yı yalnızca güvendiğin kaynaktan indir. Varsa SHA-256 özetini karşılaştır.</p></details>
+<details name="sss"><summary>iPhone'da çalışır mı?</summary><p>Hayır, APK dosyaları yalnızca Android cihazlarda kurulur.</p></details></section>
+<section id="iletisim"><h2>İletişim</h2><div class="contact"><a href="mailto:afoystudios@gmail.com">afoystudios@gmail.com</a><button type="button" id="copymail">E-postayı Kopyala</button></div></section>
+</main>
+<footer class="wrap">© 2026 Dârü'l-Store</footer>
+<nav class="dock" aria-label="Mobil gezinme"><a href="#top"><span aria-hidden="true">🏠</span>Ana sayfa</a><a href="#uygulamalar"><span aria-hidden="true">📱</span>Uygulamalar</a><a href="#sorular"><span aria-hidden="true">❓</span>Sorular</a><a href="#iletisim"><span aria-hidden="true">✉️</span>İletişim</a></nav>
+<dialog id="detail" aria-label="Uygulama detayı"></dialog>
+<dialog id="panel" aria-label="Renk seçimi"><h2>Rengini seç</h2><div class="swatches" id="sw"></div>
+<div class="pick"><span>İstediğin herhangi bir renk</span><input type="color" id="color" aria-label="Renk seçici"></div>
+<input type="range" id="hue" min="0" max="359" aria-label="Renk tonu">
+<div class="row" style="margin-top:20px"><button class="gold" id="ok">Tamam</button><button id="reset">Varsayılan</button></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+// UYGULAMALARINI BURADAN DÜZENLE
+// REPO: GitHub "kullaniciadi/depoadi". Doldurunca apk alanına sadece dosya adı yazman yeterli (örn. "notlar.apk").
+// Dosyaları o depoda etiketi "apps" olan sürüme (Release) yükle.
+const REPO="";
+// apk: dosya adı, göreli yol veya https:// linki. Boşsa buton "Yakında" yazar.
+// added: eklenme tarihi (YYYY-AA-GG) · changelog: sürüm notları · tags: güven etiketleri (yalnızca doğru olanları yaz)
+const APPS=[
+ {name:"Örnek Notlar",added:"2026-09-01",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez","Reklamsız","Hesap istemez"],cat:"Üretkenlik",icon:"📝",a:"#7b5cff",b:"#3b2a9e",ver:"1.0",size:"12 MB",desc:"Fikirlerini hızlıca kaydet ve düzenle.",features:["Hızlı not alma","Çevrimdışı çalışır","Koyu tema"],apk:"",sha:""},
+ {name:"Örnek Vakit",added:"2026-10-10",changelog:["İlk sürüm yayınlandı"],tags:["Reklamsız","Hesap istemez"],cat:"Yaşam",icon:"🕌",a:"#16a085",b:"#0b4f42",ver:"1.0",size:"9 MB",desc:"Günlük vakitlerini ve hatırlatmalarını takip et.",features:["Hatırlatmalar","Sade arayüz","Reklamsız"],apk:"",sha:""},
+ {name:"Örnek Bütçe",added:"2026-11-05",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez","Hesap istemez"],cat:"Finans",icon:"💰",a:"#e8a33d",b:"#8a4b12",ver:"1.0",size:"15 MB",desc:"Gelir ve giderlerini tek ekranda gör.",features:["Aylık özet","Kategoriler","Verin cihazında kalır"],apk:"",sha:""},
+ {name:"Örnek Oyun",added:"2026-12-01",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez"],cat:"Oyun",icon:"🎮",a:"#ff5c8a",b:"#8a1f4a",ver:"1.0",size:"48 MB",desc:"Kısa molalar için eğlenceli bir bulmaca.",features:["Kolay oynanış","İnternetsiz","Yeni bölümler"],apk:"",sha:""}
+];
+const $=s=>document.querySelector(s);
+let cat="Tümü";
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function icon(x){const i=el("div","icon",x.icon);i.style.setProperty("--a",x.a);i.style.setProperty("--b",x.b);return i}
+// Yalnızca göreli yol veya https:// kabul edilir
+function safeUrl(u){
+ const v=String(u||"").trim();
+ if(!v||/[\u0000-\u001f\\]/.test(v)||v.startsWith("//"))return "";
+ if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^https:\/\//i.test(v))return "";
+ return v}
+function download(x){
+ let url=safeUrl(x.apk);
+ if(url&&REPO&&!url.includes("/"))url=`https://github.com/${REPO}/releases/download/apps/${encodeURIComponent(url)}`;
+ if(!url){const b=el("button","gold","Yakında");b.type="button";b.disabled=true;return b}
+ const l=el("a","btn gold","APK indir");l.href=url;l.download="";l.rel="noopener noreferrer";return l}
+function toast(msg){
+ const t=$("#toast")||toast.node;toast.node=t;
+ (document.querySelector("dialog[open]")||document.body).append(t); // açık pencerenin üstünde görünsün
+ t.textContent=msg;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,2200)}
+async function copy(text,msg){
+ try{await navigator.clipboard.writeText(text);toast(msg)}
+ catch{
+  const a=el("textarea");a.value=text;(document.querySelector("dialog[open]")||document.body).append(a);a.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch{}
+  a.remove();toast(ok?msg:"Kopyalanamadı, elle seçip kopyala")}}
+function list_(title,items){const f=document.createDocumentFragment();if(!items||!items.length)return f;
+ const ul=el("ul");items.forEach(i=>ul.append(el("li","",i)));f.append(el("h3","",title),ul);return f}
+function button(text,fn,cls){const b=el("button",cls,text);b.type="button";b.onclick=fn;return b}
+function open_(x){
+ const d=$("#detail"),tags=el("div","tags"),row=el("div","row");
+ (x.tags||[]).forEach(t=>tags.append(el("span","","✓ "+t)));
+ const share=button("Paylaş",async()=>{
+  if(navigator.share){try{await navigator.share({title:x.name,url:location.href});return}catch(e){if(e.name==="AbortError")return}}
+  copy(location.href,"Bağlantı kopyalandı")});
+ row.append(download(x),share,button("Kapat",()=>d.close()));
+ d.replaceChildren(icon(x),el("h2","",x.name),el("div","meta",`${x.cat} · Sürüm ${x.ver} · ${x.size}`),el("p","",x.desc),tags,list_("Özellikler",x.features),list_("Sürüm notları",x.changelog));
+ if(x.sha){const box=el("div","sha");box.append(el("code","","SHA-256: "+x.sha),button("Özeti Kopyala",()=>copy(x.sha,"SHA-256 kopyalandı")));d.append(box)}
+ row.style.marginTop="18px";d.append(row);d.showModal();d.scrollTop=0}
+function render(){
+ const q=$("#q").value.toLocaleLowerCase("tr");
+ const list=APPS.filter(x=>(cat==="Tümü"||x.cat===cat)&&(x.name+" "+x.desc).toLocaleLowerCase("tr").includes(q));
+ const by=$("#sort").value;
+ if(by==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"tr"));
+ if(by==="new")list.sort((a,b)=>String(b.added||"").localeCompare(String(a.added||"")));
+ $("#grid").replaceChildren(...list.map(x=>{
+  const c=el("article","card"),top=el("div","top"),t=el("div"),row=el("div","row"),more=el("button","","İncele");
+  t.append(el("h3","",x.name),el("div","meta",`${x.cat} · ${x.size}`));top.append(icon(x),t);
+  more.onclick=()=>open_(x);row.append(download(x),more);
+  c.append(top,el("p","",x.desc),row);return c}));
+ $("#empty").hidden=list.length>0}
+["Tümü",...new Set(APPS.map(x=>x.cat))].forEach(n=>{
+ const b=el("button","",n);b.setAttribute("aria-pressed",n===cat);
+ b.onclick=()=>{cat=n;document.querySelectorAll("#cats button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()};
+ $("#cats").append(b)});
+$("#q").oninput=render;
+$("#sort").onchange=render;
+if(/^[\w.-]+\/[\w.-]+$/.test(REPO)){$("#releases").href=`https://github.com/${REPO}/releases/tag/apps`;$("#releases").hidden=false}
+$("#copymail").onclick=()=>copy("afoystudios@gmail.com","E-posta adresi kopyalandı");
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{
+ if(e.target!==d)return;const r=d.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
+const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;$("#progress").style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
+addEventListener("scroll",progress,{passive:true});addEventListener("resize",progress);
+$("#see").onclick=()=>open_(APPS[0]);
+render();
+
+const DEF="#e8c27a";
+const COLORS=["#e8c27a","#ef4444","#f97316","#eab308","#84cc16","#22c55e","#10b981","#14b8a6","#06b6d4","#0ea5e9","#3b82f6","#6366f1","#8b5cf6","#a855f7","#d946ef","#ec4899","#f43f5e","#a16207","#64748b","#ffffff","#111111","#800020","#1e3a8a","#065f46"];
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const hex=c=>"#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+const lum=h=>rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+let accent=store.get("renk")||DEF, mode=store.get("mod")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+if(!/^#[0-9a-f]{6}$/i.test(accent))accent=DEF;
+function paint(){
+ const root=document.documentElement,bg=mode==="light"?"#f7f5f1":"#08090d",to=mode==="light"?0:255;
+ let ink=accent;
+ for(let t=.05;ratio(ink,bg)<4.5&&t<=1;t+=.05)ink=hex(rgb(accent).map(v=>v+(to-v)*t));
+ root.dataset.mode=mode;
+ root.style.setProperty("--accent",accent);root.style.setProperty("--ink",ink);
+ root.style.setProperty("--on",ratio(accent,"#000000")>ratio(accent,"#ffffff")?"#0b0b0f":"#ffffff");
+ document.querySelector("#mode").textContent=mode==="light"?"🌙":"☀️";
+ document.querySelector("#color").value=accent;
+ document.querySelectorAll("#sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===accent));
+}
+function setColor(c){accent=c;store.set("renk",c);paint()}
+COLORS.forEach(c=>{const b=document.createElement("button");b.dataset.c=c;b.style.setProperty("--c",c);b.setAttribute("aria-label","Renk "+c);b.onclick=()=>setColor(c);document.querySelector("#sw").append(b)});
+document.querySelector("#theme").onclick=()=>document.querySelector("#panel").showModal();
+document.querySelector("#ok").onclick=()=>document.querySelector("#panel").close();
+document.querySelector("#reset").onclick=()=>setColor(DEF);
+document.querySelector("#color").oninput=e=>setColor(e.target.value);
+document.querySelector("#hue").oninput=e=>{const h=+e.target.value;setColor(hex([0,8,4].map(n=>{const k=(n+h/30)%12;return 255*(.6-.32*Math.max(-1,Math.min(k-3,9-k,1)))})))};
+document.querySelector("#mode").onclick=()=>{mode=mode==="light"?"dark":"light";store.set("mod",mode);paint()};
+paint();
+progress();
+
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
+ document.querySelectorAll("section,.feature").forEach(e=>{e.classList.add("reveal");io.observe(e)})}
+</script>
+</body>
+</html>
