@@ -146,9 +146,7 @@ header.solo{grid-template-columns:1fr}
 html{-webkit-text-size-adjust:100%}button,.btn,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 kbd{font:inherit;font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--muted)}
 @keyframes sheet{from{transform:translateY(48px);opacity:0}}
-/* Dokunmatik: yapışan hover efektlerini kapat, dokunma alanlarını büyüt */
 @media(pointer:coarse){button,.btn,select,input{min-height:46px}.card:hover,.cc:hover{transform:none}.card:hover::before,.cc:hover::before{opacity:0}}
-/* Telefon */
 @media(max-width:780px){
  header .btn.gold{display:block;text-align:center}
  .tools input{flex-basis:100%}.tools select{flex:1}
@@ -158,14 +156,12 @@ kbd{font:inherit;font-size:.8em;border:1px solid var(--line);border-bottom-width
  .bar nav{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
  .devnote{font-size:.85rem}.hero-kbd{display:none}
 }
-/* Tablet */
 @media(min-width:781px) and (max-width:1100px){
  .grid{grid-template-columns:repeat(2,1fr)}
  header{gap:28px}h1{font-size:clamp(2.2rem,5.4vw,3.2rem)}
  #detail{width:min(640px,88vw)}.links a{margin-left:12px}
  .feature{padding:26px}
 }
-/* Bilgisayar */
 @media(min-width:1101px){
  .grid{grid-template-columns:repeat(3,1fr)}
  #detail{width:min(680px,90vw)}
@@ -289,7 +285,7 @@ if(window.top!==window.self){try{window.top.location.href=window.self.location.h
 // UYGULAMALARINI BURADAN DÜZENLE
 // REPO: GitHub "kullaniciadi/depoadi". Doldurunca apk alanına sadece dosya adı yazman yeterli (örn. "notlar.apk").
 // Dosyaları o depoda etiketi "apps" olan sürüme (Release) yükle.
-const REPO="afoystudios-beep/store";
+const REPO="afoystudios-beep/darul-store";
 // ============================================================
 // UYGULAMA LİSTESİ: her uygulama tek satır. Alanlar "|" ile ayrılır:
 // Ad | Kategori | Açıklama | dosya.apk | Simge | Sürüm | Tarih | SHA-256 | Etiketler | Özellikler | Sürüm notları
@@ -302,6 +298,7 @@ const REPO="afoystudios-beep/store";
 // - APK boşsa buton "Yakında" yazar. Yeni kategori yazarsan butonu kendiliğinden oluşur.
 // ============================================================
 const LIST=`
+*Nûr-u Kelâm | Öğrenim | 28 harflik Elifba, kök ve vezin mantığı, kelime kelime sure analizi ve pekiştirme alıştırmaları. | nur-u-kelam.apk | 📖 | 1.0.0 | 2026-12-19 | | Ücretsiz;Üyeliksiz;Sesli | Elifba;Kök & Vezin;Sure Analizi | İlk Android sürümü
 `;
 const CATS=["Üretkenlik","Yaşam","Finans","Öğrenim","Oyun"];
 const PAGE=12;
@@ -319,7 +316,6 @@ const APPS=LIST.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("#")).ma
 const $=s=>document.querySelector(s);
 let cat="Tümü";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-// Kategori simgeleri (SVG, createElementNS ile üretilir)
 const GL={"Üretkenlik":"M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9","Yaşam":"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 4v3M15.5 5.5h3","Finans":"M5 20v-8M12 20V5M19 20V9M3 20h18","Öğrenim":"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13","Oyun":"M7 9v4M5 11h4M16 11h.01M18.5 13h.01M7 6h10a4 4 0 0 1 4 4v4a3 3 0 0 1-5.2 2L14.5 14h-5l-1.3 2A3 3 0 0 1 3 14v-4a4 4 0 0 1 4-4z"};
 function glyph(cat){const NS="http://www.w3.org/2000/svg",v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
  v.setAttribute("viewBox","0 0 24 24");v.setAttribute("aria-hidden","true");p.setAttribute("d",GL[cat]||"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z");v.append(p);return v}
@@ -328,13 +324,11 @@ function icon(x){const i=el("div","icon");const p=safeUrl(x.icon);
  else if(x.icon)i.textContent=x.icon;
  else i.append(glyph(x.cat));
  i.style.setProperty("--a",x.a);i.style.setProperty("--b",x.b);return i}
-// Yalnızca göreli yol veya https:// kabul edilir
 function safeUrl(u){
  const v=String(u||"").trim();
  if(!v||/[\u0000-\u001f\\]/.test(v)||v.startsWith("//"))return "";
  if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^https:\/\//i.test(v))return "";
  return v}
-// İndirme linki: yalnızca .apk ile biten, göreli yol veya github.com adresi
 const REPO_OK=/^[\w.-]+\/[\w.-]+$/.test(REPO);
 const okApk=u=>/\.apk$/i.test(u.split(/[?#]/)[0])&&!u.includes("..")&&(/^https:\/\/github\.com\//i.test(u)||!/^[a-z][a-z0-9+.-]*:/i.test(u));
 function download(x){
@@ -345,7 +339,7 @@ function download(x){
  const l=el("a","btn gold","APK indir");l.href=url;l.download="";l.rel="noopener noreferrer";l.referrerPolicy="no-referrer";return l}
 function toast(msg){
  const t=$("#toast")||toast.node;toast.node=t;
- (document.querySelector("dialog[open]")||document.body).append(t); // açık pencerenin üstünde görünsün
+ (document.querySelector("dialog[open]")||document.body).append(t);
  t.textContent=msg;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,2200)}
 async function copy(text,msg){
  try{await navigator.clipboard.writeText(text);toast(msg)}
@@ -353,7 +347,6 @@ async function copy(text,msg){
   const a=el("textarea");a.value=text;(document.querySelector("dialog[open]")||document.body).append(a);a.select();
   let ok=false;try{ok=document.execCommand("copy")}catch{}
   a.remove();toast(ok?msg:"Kopyalanamadı, elle seçip kopyala")}}
-// Küçük QR üretici (bayt modu, düzeltme düzeyi L, sürüm 1-10). Dışarıdan kütüphane kullanmaz.
 const QR_V=[null,[7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],[18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69]];
 const QR_AL=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
 const GFE=new Array(512),GFL=new Array(256);(()=>{let v=1;for(let i=0;i<255;i++){GFE[i]=v;GFL[v]=i;v<<=1;if(v&256)v^=0x11D}for(let i=255;i<512;i++)GFE[i]=GFE[i-255]})();
@@ -417,14 +410,12 @@ function open_(x){
  const dl=download(x);row.append(dl,favBtn(x,true),share,button("Kapat",()=>d.close()));
  d.replaceChildren(icon(x),el("h2","",x.name),el("div","meta",`${x.cat} · Sürüm ${x.ver}`),el("p","",x.desc),tags,list_("Özellikler",x.features),list_("Sürüm notları",x.changelog));
  if(x.sha){const box=el("div","sha");box.append(el("code","","SHA-256: "+x.sha),button("Özeti Kopyala",()=>copy(x.sha,"SHA-256 kopyalandı")));d.append(box)}
-
  if(dl.tagName==="A"&&/^https:\/\//.test(dl.href)&&matchMedia("(hover:hover) and (pointer:fine)").matches){
   const q=qrSvg(dl.href);if(q){const b=el("div","qrbox");b.append(q,el("p","meta","Telefonunla tara, APK doğrudan iner."));d.append(b)}}
  const rel=APPS.filter(a=>a!==x&&a.cat===x.cat).slice(0,4);
  if(rel.length){d.append(el("h3","","Aynı kategoriden"));const rr=el("div","tags");rel.forEach(a=>rr.append(button(a.name,()=>open_(a),"chip")));d.append(rr)}
  row.style.marginTop="18px";d.append(row);history.replaceState(null,"",slug(x));if(!d.open)d.showModal();d.scrollTop=0}
 let shown=PAGE;
-// Favoriler (yalnızca bu tarayıcıda saklanır)
 const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const favs=new Set();let favCount=null;
 try{const a=JSON.parse(lsGet("fav")||"[]");if(Array.isArray(a))a.slice(0,500).forEach(n=>{if(typeof n==="string"&&APPS.some(x=>x.name===n))favs.add(n)})}catch{}
@@ -465,7 +456,6 @@ document.querySelectorAll(".cc").forEach(c=>{
   if(!k){toast("Bu kategoride uygulamalar çok yakında, inşallah.");return}
   const b=[...document.querySelectorAll("#cats button")].find(o=>o.dataset.c===n);if(b)b.click();
   $("#uygulamalar").scrollIntoView({behavior:"smooth"})}});
-// Cihaza özel bilgi ve klavye kısayolu
 const ua=navigator.userAgent,dev=/Android/i.test(ua)?"android":(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":"pc";
 const NOTE={android:"Android cihazdasın: \"APK indir\" butonuna dokunman yeterli.",ios:"iPhone veya iPad'de APK kurulamaz. Bu uygulamalar yalnızca Android içindir.",pc:"Bilgisayardasın: APK'yı indirip telefonuna aktarman, sonra telefonda açman gerekir."};
 if(APPS.length){$("#devnote").textContent=NOTE[dev];$("#devnote").hidden=false}
@@ -492,7 +482,6 @@ else{
  document.querySelector(".feature small").textContent="YAKINDA";
  const fi=icon({icon:"✦",a:"hsl(42 70% 52%)",b:"hsl(30 70% 24%)"});fi.id="fi";$("#fi").replaceWith(fi);
  $("#fn").textContent="İlk uygulamalar yolda";$("#fd").textContent="Yeni uygulamalar eklendikçe burada görünecek, inşallah.";$("#see").style.display="none"}
-// Paylaşılabilir bağlantı: #app=Ad
 const slug=x=>"#app="+encodeURIComponent(x.name);
 $("#detail").addEventListener("close",()=>{if(location.hash.startsWith("#app="))history.replaceState(null,"",location.pathname+location.search)});
 render();
@@ -531,7 +520,6 @@ document.querySelector("#mode").onclick=()=>{mode=mode==="light"?"dark":"light";
 paint();
 progress();
 
-// Fare ışığı ve takip eden SVG (yalnızca fareli cihazlarda, hareket azaltma kapalıyken)
 if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  const root=document.documentElement,cur=$("#cursor");let tx=0,ty=0,cx=0,cy=0,run=false;
  const loop=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx-17}px,${cy-17}px)`;
@@ -546,8 +534,6 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers
  document.addEventListener("pointerleave",()=>root.classList.remove("lit"));
 }
 
-
-// ---- Ek özellikler ----
 {
  document.querySelector("#yr").textContent=String(new Date().getFullYear());
  const catN=new Set([...CATS,...APPS.map(x=>x.cat)]).size;
@@ -556,7 +542,6 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers
  items.forEach(it=>{const d=el("div"),b=el("b","",it.v?String(it.v):(it.t||String(it.v)));d.append(b,el("span","",it.l));box.append(d);it.node=b});
  const run=()=>items.forEach(it=>{if(!it.v||calmOn())return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);it.node.textContent=String(Math.round(it.v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
  if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();o.disconnect()}});o.observe(box)}
- // menüde bulunduğun bölümü vurgula + yukarı çık düğmesi
  const ids=["kategoriler","uygulamalar","neden","indirme","kurulum","sorular","iletisim"],up=$("#up");let tick=false;
  const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;let cur="";
   for(const id of ids){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=160)cur=id}
@@ -564,10 +549,8 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers
   up.classList.toggle("show",scrollY>700)})};
  addEventListener("scroll",onScroll,{passive:true});onScroll();
  up.onclick=()=>scrollTo({top:0,behavior:calmOn()?"auto":"smooth"});
- // bağlantı durumu
  addEventListener("offline",()=>toast("İnternet bağlantısı yok"));
  addEventListener("online",()=>toast("Bağlantı geri geldi"));
- // animasyon tercihi
  const calm=$("#calm"),root=document.documentElement;
  const setCalm=v=>{v?root.setAttribute("data-calm",""):root.removeAttribute("data-calm");calm.checked=v};
  setCalm(lsGet("calm")==="1");
