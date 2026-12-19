@@ -2,8 +2,16 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Dârü'l-Store">
+<meta property="og:description" content="Üyeliksiz, ücretsiz ve doğrudan indirilebilen Android uygulamaları.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23e8c27a' d='M50 2 64 16h20v20l14 14-14 14v20H64L50 98 36 84H16V64L2 50 16 36V16h20z'/%3E%3C/svg%3E">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Dârü'l-Store</title>
@@ -106,31 +114,147 @@ details[open] p{animation:pop .3s ease}
 .dock a{color:var(--muted);text-decoration:none;text-align:center;font-size:.8rem;padding:6px 0;border-radius:14px}
 .dock a span{display:block;font-size:1.15rem}
 body{padding-bottom:84px}#toast{bottom:96px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#glow{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%)}
+.lit #glow{opacity:1}
+.card,.steps div,details,.feature,.note{position:relative}
+.card::before,.steps div::before,details::before,.feature::before,.note::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 65%)}
+.card:hover::before,.steps div:hover::before,details:hover::before,.feature:hover::before,.note:hover::before{opacity:1}
+#cursor{overflow:visible;position:fixed;left:0;top:0;width:34px;height:34px;z-index:20;pointer-events:none;opacity:0;transition:opacity .3s;fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
+.lit #cursor{opacity:.75}
+#cursor g{transform-origin:50px 50px;transition:transform .25s}
+.hov #cursor g{transform:scale(1.6) rotate(45deg)}
+#glow,#cursor{display:none}
+@media(hover:hover) and (pointer:fine){#glow,#cursor{display:block}}
+.note .share{margin:12px 0 0;color:var(--text);font-weight:600}.note .row{margin-top:12px}.note .row button{padding:8px 18px;font-size:.9rem}
+.cgrid{display:grid;gap:18px;margin-top:20px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:620px){.cgrid{grid-template-columns:repeat(3,1fr)}}@media(min-width:960px){.cgrid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){.cgrid{gap:12px}.cc .txt{padding:12px 12px 14px}.cc .d{font-size:.8rem}}
+.cc{font:inherit;color:inherit;text-align:left;padding:0;position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);background:var(--card);border-radius:22px;transition:.25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 60%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.cc .art{background:linear-gradient(135deg,var(--a),var(--b));aspect-ratio:8/5;overflow:hidden}.cc svg{display:block;width:100%;height:100%;transition:transform .5s}.cc:hover svg{transform:scale(1.06)}
+.cc .txt{padding:14px 18px 18px}.cc b{display:block;font-size:1.1rem}.cc .d{display:block;color:var(--muted);font-size:.88rem;margin:2px 0 8px}.cc em{font-style:normal;color:var(--ink);font-size:.74rem;font-weight:800;letter-spacing:.12em}
+.cc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 65%)}.cc:hover::before{opacity:1}
+header.solo{grid-template-columns:1fr}
+#empty:not([hidden]){padding:30px;border:1px dashed var(--line);border-radius:18px;text-align:center;font-size:1rem}
+.badge{margin-left:auto;align-self:flex-start;background:var(--grad);color:var(--on);font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:3px 9px;border-radius:99px}
+.tools button small{opacity:.65;margin-left:6px;font-size:.78em}
+#count{margin:-8px 0 14px}#more{justify-content:center;margin-top:26px}
+.icon{color:#fff;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.icon svg{width:54%;height:54%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
+.icon img{width:100%;height:100%;object-fit:cover}.icon{overflow:hidden}
+.devnote{margin:-6px 0 16px;padding:10px 16px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:4px 14px 14px 4px;background:var(--card);color:var(--muted);font-size:.9rem}
+html{-webkit-text-size-adjust:100%}button,.btn,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+kbd{font:inherit;font-size:.8em;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;color:var(--muted)}
+@keyframes sheet{from{transform:translateY(48px);opacity:0}}
+/* Dokunmatik: yapışan hover efektlerini kapat, dokunma alanlarını büyüt */
+@media(pointer:coarse){button,.btn,select,input{min-height:46px}.card:hover,.cc:hover{transform:none}.card:hover::before,.cc:hover::before{opacity:0}}
+/* Telefon */
+@media(max-width:780px){
+ header .btn.gold{display:block;text-align:center}
+ .tools input{flex-basis:100%}.tools select{flex:1}
+ .card .row{display:grid;grid-template-columns:1fr 1fr}.card .row .btn,.card .row button{text-align:center;width:100%}
+ #detail,#panel{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0;border-bottom:0;padding-bottom:calc(28px + env(safe-area-inset-bottom));max-height:92dvh}
+ #detail[open],#panel[open]{animation:sheet .3s ease}
+ .bar nav{padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+ .devnote{font-size:.85rem}.hero-kbd{display:none}
+}
+/* Tablet */
+@media(min-width:781px) and (max-width:1100px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ header{gap:28px}h1{font-size:clamp(2.2rem,5.4vw,3.2rem)}
+ #detail{width:min(640px,88vw)}.links a{margin-left:12px}
+ .feature{padding:26px}
+}
+/* Bilgisayar */
+@media(min-width:1101px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ #detail{width:min(680px,90vw)}
+}
+@media(min-width:1500px){.wrap{max-width:1280px}.grid{grid-template-columns:repeat(4,1fr)}}
+.skip{position:fixed;left:12px;top:-70px;z-index:40;background:var(--grad);color:var(--on);padding:10px 18px;border-radius:99px;font-weight:700;text-decoration:none;transition:top .2s}.skip:focus{top:12px}
+#main:focus{outline:none}
+header>div:first-child>*{animation:rise .8s both}
+header>div:first-child>:nth-child(2){animation-delay:.08s}header>div:first-child>:nth-child(3){animation-delay:.16s}header>div:first-child>:nth-child(4){animation-delay:.24s}header>div:first-child>:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px;border:1px solid var(--line);border-radius:22px;background:var(--card);backdrop-filter:blur(12px);overflow:hidden}
+.stats div{padding:20px 12px;text-align:center;border-inline-start:1px solid var(--line)}.stats div:first-child{border-inline-start:0}
+.stats b{display:block;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2;color:var(--ink);letter-spacing:-.02em}.stats span{color:var(--muted);font-size:.85rem}
+.whys{display:grid;gap:18px;margin-top:20px;grid-template-columns:repeat(4,1fr)}
+.why{border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);border-radius:20px;padding:22px;transition:.25s}.why:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.why b{display:block;margin:14px 0 4px}.why p{color:var(--muted);font-size:.92rem}
+.wi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 35%,transparent),color-mix(in srgb,var(--accent) 12%,transparent));border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.wi svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.links a[aria-current]{color:var(--text);box-shadow:0 2px 0 var(--ink)}
+footer.site{text-align:left;margin-top:72px;padding-top:36px}
+.fgrid{display:grid;gap:28px;grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+.fgrid b{display:block;color:var(--text);margin-bottom:8px}.fgrid .fb{font-size:1.15rem}
+.fgrid p,.fm{color:var(--muted);font-size:.9rem}.fgrid a{display:block;color:var(--muted);text-decoration:none;padding:3px 0;overflow-wrap:anywhere}.fgrid a:hover{color:var(--ink)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem}
+#up{position:fixed;right:18px;bottom:22px;z-index:8;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;opacity:0;pointer-events:none;transform:translateY(10px);background:var(--grad);color:var(--on);border:0}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+.fav{position:absolute;top:14px;right:14px;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;line-height:1;background:transparent;color:var(--muted)}
+.fav.on{color:#ff5c7a;border-color:color-mix(in srgb,#ff5c7a 50%,transparent)}.fav.inline{position:static;flex:none}
+.card .top{padding-right:46px}.meta .badge{margin-left:8px;font-size:.6rem;vertical-align:middle}
+.chip{padding:6px 14px;font-size:.85rem;min-height:0}
+.qrbox{display:flex;align-items:center;gap:16px;margin:16px 0}.qrbox p{margin:0}.qr{width:148px;height:148px;flex:none;border-radius:12px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:16px;cursor:pointer}
+input[type=checkbox]{flex:none;width:20px;height:20px;min-height:0;padding:0;accent-color:var(--accent)}
+[data-calm] *{animation:none!important;transition:none!important}[data-calm] #cursor,[data-calm] #glow{display:none!important}
+@media(max-width:900px){.whys{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#up{bottom:calc(92px + env(safe-area-inset-bottom));right:14px}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.qrbox{display:none}}
+@media(max-width:520px){.whys{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+@media print{.bar,.dock,#up,#glow,#cursor,.tools,#progress,.skip{display:none!important}body{background:#fff;color:#000}}
+@media(prefers-reduced-motion:reduce){#cursor,#glow{display:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<noscript><p style="padding:24px;text-align:center">Bu site için JavaScript gerekli.</p></noscript>
 <div id="progress" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<svg id="cursor" viewBox="0 0 100 100" aria-hidden="true"><g><path d="M50 4 62 22 84 16 78 38 96 50 78 62 84 84 62 78 50 96 38 78 16 84 22 62 4 50 22 38 16 16 38 22z"/></g></svg>
 <div class="bar"><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 64 16h20v20l14 14-14 14v20H64L50 98 36 84H16V64L2 50 16 36V16h20z"/></svg>Dârü'l-Store</a>
 <div class="navr"><span class="links"><a href="#uygulamalar">Uygulamalar</a><a href="#indirme">İndirme</a><a href="#kurulum">Kurulum</a><a href="#sorular">Sorular</a><a href="#iletisim">İletişim</a></span>
 <button id="theme">🎨 Renk</button><button id="mode" aria-label="Açık veya koyu mod">☀️</button></div></nav></div>
 <header class="wrap" id="top">
 <div><span class="eyebrow">DÂRÜ'L-STORE · UYGULAMA EVİ</span><h1>Özenle geliştirilen <em>seçkin uygulamalar.</em></h1>
 <p class="lead">Android uygulamalarımı incele ve doğrudan geliştiricisinden indir.</p>
-<a class="btn gold" href="#uygulamalar">Mağazayı keşfet</a><blockquote class="note"><p>Bu uygulamalar için senden ne üyelik, ne hesap, ne de ücret istiyorum. Al, kullan, faydasını gör. Gönlünden koparsa geliştiricisine sadece bir hayır dua et; bu bana yeter.</p><footer>Allah razı olsun.</footer></blockquote></div>
-<div class="feature"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-30-30H30V30H-30zM0-42 42 0 0 42-42 0z"/><circle r="30"/><circle r="42"/><circle r="49"/></svg><small>ÖNE ÇIKAN</small><div class="icon" style="--a:#7b5cff;--b:#3b2a9e">📝</div><h2>Örnek Notlar</h2><p class="lead">Fikirlerini hızlıca kaydet ve düzenle.</p><button id="see">Detayları gör</button></div>
+<a class="btn gold" href="#uygulamalar">Mağazayı keşfet</a><blockquote class="note"><p>Bu uygulamalar için senden ne üyelik, ne hesap, ne de ücret istiyorum. Al, kullan, faydasını gör. Gönlünden koparsa geliştiricisine sadece bir hayır dua et; bu bana yeter.</p><p class="share">Sitemizi Allah rızası için paylaş, herkes istifade etsin.</p><div class="row"><button type="button" id="shareSite">Siteyi paylaş</button></div><footer>Allah razı olsun.</footer></blockquote></div>
+<div class="feature"><svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-30-30H30V30H-30zM0-42 42 0 0 42-42 0z"/><circle r="30"/><circle r="42"/><circle r="49"/></svg><small>ÖNE ÇIKAN</small><div class="icon" id="fi"></div><h2 id="fn"></h2><p class="lead" id="fd"></p><button id="see">Detayları gör</button></div>
 </header>
-<main class="wrap">
-<h2 id="uygulamalar">Uygulamalar</h2>
+<main class="wrap" id="main" tabindex="-1">
+<div class="stats" id="stats"></div>
+<section id="kategoriler"><h2>Kategoriler</h2><div class="cgrid"><button type="button" class="cc" data-cat="Üretkenlik" style="--a:hsl(262 62% 46%);--b:hsl(300 66% 18%)" aria-label="Üretkenlik kategorisi"><div class="art"><svg viewBox="0 0 240 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle cx="40" cy="36" r="34" fill="#fff" opacity=".07"/><circle cx="214" cy="128" r="46" fill="#fff" opacity=".06"/>
+<rect x="68" y="20" width="104" height="112" rx="12" fill="#fff" opacity=".95"/>
+<g fill="#7b5cff"><circle cx="90" cy="48" r="9"/><circle cx="90" cy="76" r="9"/></g><circle cx="90" cy="104" r="8" fill="none" stroke="#b9aef0" stroke-width="3"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m85.5 48 3.2 3.4 6-6.6"/><path d="m85.5 76 3.2 3.4 6-6.6"/></g>
+<g fill="#d9d3f7"><rect x="108" y="44" width="50" height="8" rx="4"/><rect x="108" y="72" width="40" height="8" rx="4"/><rect x="108" y="100" width="46" height="8" rx="4"/></g>
+<g transform="translate(184 30) rotate(24)"><rect width="16" height="66" rx="3" fill="#f6c453"/><rect width="16" height="11" rx="3" fill="#ec6f8f"/><path d="M0 66h16l-8 17z" fill="#f4e1bd"/><path d="M5 77h6l-3 6z" fill="#3a3a4a"/></g></svg></div><div class="txt"><b>Üretkenlik</b><span class="d">Planla, not al, düzenle.</span><em></em></div></button><button type="button" class="cc" data-cat="Yaşam" style="--a:hsl(172 62% 46%);--b:hsl(210 66% 18%)" aria-label="Yaşam kategorisi"><div class="art"><svg viewBox="0 0 240 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="#f6dca6"><path d="M196 24A22 22 0 0 0 196 68A30 30 0 0 1 196 24z"/><path d="M52 26l2.4 7 7 2.4-7 2.4L52 45l-2.4-7.2-7-2.4 7-2.4z"/><path d="M110 18l1.6 4.6 4.6 1.6-4.6 1.6L110 31l-1.6-4.6-4.6-1.6 4.6-1.6z" opacity=".8"/><circle cx="150" cy="42" r="2"/><circle cx="26" cy="64" r="2"/><circle cx="224" cy="86" r="2"/></g>
+<g fill="#042a27"><rect x="14" y="132" width="212" height="12"/><rect x="56" y="100" width="68" height="32"/><path d="M60 100a30 30 0 0 1 60 0z"/><rect x="89" y="58" width="2" height="12"/><rect x="28" y="72" width="12" height="60"/><path d="M26 72l8-20 8 20z"/><rect x="144" y="84" width="12" height="48"/><path d="M142 84l8-20 8 20z"/><path d="M168 132v-26a14 14 0 0 1 28 0v26z"/></g>
+<g fill="#f6dca6" opacity=".9"><rect x="70" y="110" width="8" height="14" rx="4"/><rect x="86" y="110" width="8" height="14" rx="4"/><rect x="102" y="110" width="8" height="14" rx="4"/></g></svg></div><div class="txt"><b>Yaşam</b><span class="d">Günlük hayatını kolaylaştır.</span><em></em></div></button><button type="button" class="cc" data-cat="Finans" style="--a:hsl(38 62% 46%);--b:hsl(76 66% 18%)" aria-label="Finans kategorisi"><div class="art"><svg viewBox="0 0 240 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle cx="34" cy="120" r="40" fill="#fff" opacity=".07"/>
+<g fill="#fff" opacity=".92"><rect x="40" y="92" width="26" height="40" rx="5"/><rect x="76" y="72" width="26" height="60" rx="5"/><rect x="112" y="52" width="26" height="80" rx="5"/></g><rect x="148" y="30" width="26" height="102" rx="5" fill="#f6c453"/>
+<path d="M48 78 90 56 124 62 176 22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/><path d="M164 18l16-2-4 16z" fill="#fff"/>
+<g><circle cx="204" cy="112" r="20" fill="#f6c453"/><circle cx="204" cy="112" r="14" fill="none" stroke="#b9852c" stroke-width="3"/><path d="M204 104v16M199 108c0-4 10-4 10 0s-10 4-10 8 10 4 10 0" fill="none" stroke="#b9852c" stroke-width="3" stroke-linecap="round"/></g></svg></div><div class="txt"><b>Finans</b><span class="d">Gelirini ve giderini takip et.</span><em></em></div></button><button type="button" class="cc" data-cat="Öğrenim" style="--a:hsl(158 62% 46%);--b:hsl(196 66% 18%)" aria-label="Öğrenim kategorisi"><div class="art"><svg viewBox="0 0 240 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle cx="120" cy="50" r="46" fill="#f6dca6" opacity=".16"/><circle cx="120" cy="50" r="28" fill="#f6dca6" opacity=".22"/>
+<g stroke="#f6dca6" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M120 6v12M84 18l7 9M156 18l-7 9M64 44h12M164 44h12"/></g>
+<path d="M120 124C98 110 70 108 42 114V50c28-6 56-4 78 10z" fill="#fbf3dc"/><path d="M120 124c22-14 50-16 78-10V50c-28-6-56-4-78 10z" fill="#f1e2bb"/>
+<g stroke="#c9b27a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M58 70c16-3 32-2 48 4M58 86c16-3 32-2 48 4M58 102c16-3 32-2 48 4M134 74c16-6 32-7 48-4M134 90c16-6 32-7 48-4"/></g>
+<path d="M120 26l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#f6dca6"/><path d="M120 124v-64" stroke="#c9b27a" stroke-width="3"/></svg></div><div class="txt"><b>Öğrenim</b><span class="d">Kur'an ve ilim yolunda adım adım.</span><em></em></div></button><button type="button" class="cc" data-cat="Oyun" style="--a:hsl(338 62% 46%);--b:hsl(16 66% 18%)" aria-label="Oyun kategorisi"><div class="art"><svg viewBox="0 0 240 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><circle cx="206" cy="30" r="30" fill="#fff" opacity=".07"/><circle cx="28" cy="124" r="36" fill="#fff" opacity=".07"/>
+<g fill="#fff" opacity=".95"><rect x="38" y="46" width="164" height="72" rx="36"/></g>
+<g fill="#8a1f4a"><rect x="66" y="76" width="34" height="11" rx="3"/><rect x="77.5" y="64.5" width="11" height="34" rx="3"/></g>
+<g><circle cx="158" cy="66" r="8" fill="#ff5c8a"/><circle cx="176" cy="82" r="8" fill="#f6c453"/><circle cx="140" cy="82" r="8" fill="#3fb6d9"/><circle cx="158" cy="98" r="8" fill="#6bd88b"/></g>
+<g fill="#8a1f4a" opacity=".35"><rect x="106" y="86" width="12" height="5" rx="2.5"/><rect x="122" y="86" width="12" height="5" rx="2.5"/></g></svg></div><div class="txt"><b>Oyun</b><span class="d">Keyifli molalar için.</span><em></em></div></button></div></section>
+<h2 id="uygulamalar" style="margin-top:56px">Uygulamalar</h2>
 <div class="tools"><input id="q" type="search" placeholder="Uygulama ara..." aria-label="Uygulama ara"><div id="cats" class="row" role="group" aria-label="Kategoriler"></div><select id="sort" aria-label="Sıralama"><option value="featured">Öne Çıkan</option><option value="new">Yeni Eklenen</option><option value="name">İsme Göre</option></select></div>
+<p id="devnote" class="devnote" role="note" hidden></p>
+<p id="count" class="meta" aria-live="polite"></p>
 <div id="grid" class="grid"></div>
-<p id="empty" class="meta" hidden>Aramana uygun uygulama bulunamadı.</p>
-<section id="indirme"><h2>GitHub'dan nasıl indirilir?</h2><p class="meta">İndirmek için GitHub hesabı açmana gerek yok.</p><div class="steps">
-<div><b>1. Butona dokun</b>Uygulamanın "APK indir" butonuna dokun, indirme başlar.</div>
-<div><b>2. Ya da sürümler sayfasını aç</b>GitHub sayfasında "Assets" başlığını bul. Kapalıysa üstüne dokunup aç.</div>
-<div><b>3. APK'yı seç</b>Sonu ".apk" ile biten dosyaya dokun. "Source code" dosyaları uygulama değildir.</div>
-<div><b>4. İndirileni aç</b>Bildirimlerden veya "Dosyalar" uygulamasının İndirilenler klasöründen aç.</div></div>
-<p style="margin-top:20px"><a class="btn" id="releases" rel="noopener noreferrer" hidden>GitHub sürümler sayfası</a></p></section>
+<div id="more" class="row" hidden></div>
+<p id="empty" class="meta" hidden>Bu aramada veya kategoride henüz uygulama yok.</p>
+<section id="neden"><h2>Neden Dârü'l-Store?</h2><div class="whys"><div class="why"><div class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5z"/></svg></div><b>Tamamen ücretsiz</b><p>Hiçbir ücret ve gizli ödeme yok. Hepsi Allah rızası için.</p></div><div class="why"><div class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><b>Hesap gerekmez</b><p>Üyelik, e-posta veya kişisel bilgi istenmez.</p></div><div class="why"><div class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><b>Doğrudan indirme</b><p>Dosyalar aracısız, geliştiricinin kendi deposundan iner.</p></div><div class="why"><div class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></div><b>Dosyanı doğrula</b><p>SHA-256 özeti paylaşılan uygulamalarda dosyanın değişmediğini kontrol edebilirsin.</p></div></div></section>
+<section id="indirme"><h2>Nasıl indirilir?</h2><p class="meta">Hesap açmana gerek yok.</p><div class="steps">
+<div><b>1. "APK indir"e dokun</b>İndirme doğrudan başlar.</div>
+<div><b>2. İndirileni aç</b>Bildirimden veya İndirilenler klasöründen dosyaya dokun.</div></div>
+</section>
 <section id="kurulum"><h2>Nasıl kurulur?</h2><div class="steps">
 <div><b>1. İndir</b>Uygulamanın APK dosyasını telefonuna indir.</div>
 <div><b>2. İzin ver</b>Android sorarsa bu kaynak için yükleme izni ver, kurulumdan sonra kapat.</div>
@@ -138,45 +262,87 @@ body{padding-bottom:84px}#toast{bottom:96px}}
 <section id="sorular"><h2>Sık sorulanlar</h2>
 <details name="sss"><summary>Üyelik veya ödeme var mı?</summary><p>Hayır. Üyelik, hesap ve ücret yok. Faydasını görürsen bir hayır duan en güzel karşılıktır.</p></details>
 <details name="sss"><summary>APK kurmak güvenli mi?</summary><p>APK'yı yalnızca güvendiğin kaynaktan indir. Varsa SHA-256 özetini karşılaştır.</p></details>
-<details name="sss"><summary>iPhone'da çalışır mı?</summary><p>Hayır, APK dosyaları yalnızca Android cihazlarda kurulur.</p></details></section>
+<details name="sss"><summary>iPhone'da çalışır mı?</summary><p>Hayır, APK dosyaları yalnızca Android cihazlarda kurulur.</p></details>
+<details name="sss"><summary>Kurulumda neden "bilinmeyen kaynak" uyarısı çıkıyor?</summary><p>Uygulama Google Play dışından geldiği için Android uyarır. Kaynağa güveniyorsan o an için izin verebilirsin.</p></details>
+<details name="sss"><summary>Uygulamayı nasıl güncellerim?</summary><p>Yeni sürümü buradan indirip üzerine kurman yeterli. Aynı imzayla yayınlandıysa verilerin korunur.</p></details>
+<details name="sss"><summary>Verilerimi topluyor musunuz?</summary><p>Hayır. Bu site çerez, takip aracı veya analiz kodu kullanmaz. Renk, mod ve favori tercihlerin yalnızca senin tarayıcında saklanır.</p></details></section>
 <section id="iletisim"><h2>İletişim</h2><div class="contact"><a href="mailto:afoystudios@gmail.com">afoystudios@gmail.com</a><button type="button" id="copymail">E-postayı Kopyala</button></div></section>
 </main>
-<footer class="wrap">© 2026 Dârü'l-Store</footer>
+<footer class="wrap site"><div class="fgrid">
+<div><b class="fb">Dârü'l-Store</b><p>Üyeliksiz, ücretsiz Android uygulamaları. Allah rızası için.</p></div>
+<div><b>Keşfet</b><a href="#kategoriler">Kategoriler</a><a href="#uygulamalar">Uygulamalar</a><a href="#neden">Neden biz?</a></div>
+<div><b>Yardım</b><a href="#indirme">Nasıl indirilir?</a><a href="#kurulum">Nasıl kurulur?</a><a href="#sorular">Sık sorulanlar</a></div>
+<div><b>İletişim</b><a href="mailto:afoystudios@gmail.com">afoystudios@gmail.com</a><span class="fm">Çerez ve takip yok.</span></div></div>
+<div class="fbot"><span>© <span id="yr">2026</span> Dârü'l-Store. Tüm hakları saklıdır.</span><span>Allah razı olsun.</span></div></footer>
+<button type="button" id="up" aria-label="Sayfanın başına dön">↑</button>
 <nav class="dock" aria-label="Mobil gezinme"><a href="#top"><span aria-hidden="true">🏠</span>Ana sayfa</a><a href="#uygulamalar"><span aria-hidden="true">📱</span>Uygulamalar</a><a href="#sorular"><span aria-hidden="true">❓</span>Sorular</a><a href="#iletisim"><span aria-hidden="true">✉️</span>İletişim</a></nav>
 <dialog id="detail" aria-label="Uygulama detayı"></dialog>
 <dialog id="panel" aria-label="Renk seçimi"><h2>Rengini seç</h2><div class="swatches" id="sw"></div>
 <div class="pick"><span>İstediğin herhangi bir renk</span><input type="color" id="color" aria-label="Renk seçici"></div>
 <input type="range" id="hue" min="0" max="359" aria-label="Renk tonu">
+<label class="sw"><input type="checkbox" id="calm"> Animasyonları azalt</label>
 <div class="row" style="margin-top:20px"><button class="gold" id="ok">Tamam</button><button id="reset">Varsayılan</button></div></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <script>
+// Başka bir sitenin içine gömülmeyi (clickjacking) engeller
+if(window.top!==window.self){try{window.top.location.href=window.self.location.href}catch(e){document.documentElement.style.display="none"}}
 // UYGULAMALARINI BURADAN DÜZENLE
 // REPO: GitHub "kullaniciadi/depoadi". Doldurunca apk alanına sadece dosya adı yazman yeterli (örn. "notlar.apk").
 // Dosyaları o depoda etiketi "apps" olan sürüme (Release) yükle.
-const REPO="";
-// apk: dosya adı, göreli yol veya https:// linki. Boşsa buton "Yakında" yazar.
-// added: eklenme tarihi (YYYY-AA-GG) · changelog: sürüm notları · tags: güven etiketleri (yalnızca doğru olanları yaz)
-const APPS=[
- {name:"Örnek Notlar",added:"2026-09-01",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez","Reklamsız","Hesap istemez"],cat:"Üretkenlik",icon:"📝",a:"#7b5cff",b:"#3b2a9e",ver:"1.0",size:"12 MB",desc:"Fikirlerini hızlıca kaydet ve düzenle.",features:["Hızlı not alma","Çevrimdışı çalışır","Koyu tema"],apk:"",sha:""},
- {name:"Örnek Vakit",added:"2026-10-10",changelog:["İlk sürüm yayınlandı"],tags:["Reklamsız","Hesap istemez"],cat:"Yaşam",icon:"🕌",a:"#16a085",b:"#0b4f42",ver:"1.0",size:"9 MB",desc:"Günlük vakitlerini ve hatırlatmalarını takip et.",features:["Hatırlatmalar","Sade arayüz","Reklamsız"],apk:"",sha:""},
- {name:"Örnek Bütçe",added:"2026-11-05",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez","Hesap istemez"],cat:"Finans",icon:"💰",a:"#e8a33d",b:"#8a4b12",ver:"1.0",size:"15 MB",desc:"Gelir ve giderlerini tek ekranda gör.",features:["Aylık özet","Kategoriler","Verin cihazında kalır"],apk:"",sha:""},
- {name:"Örnek Oyun",added:"2026-12-01",changelog:["İlk sürüm yayınlandı"],tags:["İnternet gerekmez"],cat:"Oyun",icon:"🎮",a:"#ff5c8a",b:"#8a1f4a",ver:"1.0",size:"48 MB",desc:"Kısa molalar için eğlenceli bir bulmaca.",features:["Kolay oynanış","İnternetsiz","Yeni bölümler"],apk:"",sha:""}
-];
+const REPO="afoystudios-beep/store";
+// ============================================================
+// UYGULAMA LİSTESİ: her uygulama tek satır. Alanlar "|" ile ayrılır:
+// Ad | Kategori | Açıklama | dosya.apk | Simge | Sürüm | Tarih | SHA-256 | Etiketler | Özellikler | Sürüm notları
+// İlk 4 alan zorunlu, kalanlar isteğe bağlı (boş bırakabilirsin; sondaki boş alanları yazmana gerek yok).
+// - Simge boşsa adın ilk harfi ve ada özel bir renk kullanılır. Simge olarak emoji yazabilirsin.
+// - Tarih: YYYY-AA-GG. Son 30 günde eklenenlere "YENİ" rozeti gelir.
+// - Etiketler, Özellikler, Sürüm notları: ";" ile ayır. Etiketlere yalnızca doğru olanları yaz.
+// - Adın başına * koyarsan vitrinde "Öne çıkan" olarak görünür (yoksa ilk satır).
+// - Satırın başına # koyarsan satır yok sayılır. "|" karakterini metinlerde kullanma.
+// - APK boşsa buton "Yakında" yazar. Yeni kategori yazarsan butonu kendiliğinden oluşur.
+// ============================================================
+const LIST=`
+`;
+const CATS=["Üretkenlik","Yaşam","Finans","Öğrenim","Oyun"];
+const PAGE=12;
+const CH={"Üretkenlik":262,"Yaşam":172,"Finans":38,"Öğrenim":158,"Oyun":338};
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.codePointAt(0))%360;return h};
+const semi=v=>(v||"").split(";").map(t=>t.trim()).filter(Boolean);
+const APPS=LIST.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("#")).map(l=>{
+ const f=l.split("|").map(t=>t.trim());let name=f[0],featured=false;
+ if(name.startsWith("*")){featured=true;name=name.slice(1).trim()}
+ const h=CH[f[1]]??hue(f[1]||name);
+ return{name,featured,cat:f[1]||"Diğer",desc:f[2]||"",apk:f[3]||"",
+  icon:f[4]||"",a:`hsl(${h} 68% 52%)`,b:`hsl(${(h+35)%360} 62% 26%)`,
+  ver:f[5]||"1.0",added:/^\d{4}-\d{2}-\d{2}$/.test(f[6]||"")?f[6]:"",sha:/^[a-f0-9]{64}$/i.test(f[7]||"")?f[7].toLowerCase():"",
+  tags:semi(f[8]),features:semi(f[9]),changelog:semi(f[10])}}).filter(x=>x.name);
 const $=s=>document.querySelector(s);
 let cat="Tümü";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function icon(x){const i=el("div","icon",x.icon);i.style.setProperty("--a",x.a);i.style.setProperty("--b",x.b);return i}
+// Kategori simgeleri (SVG, createElementNS ile üretilir)
+const GL={"Üretkenlik":"M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9","Yaşam":"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 4v3M15.5 5.5h3","Finans":"M5 20v-8M12 20V5M19 20V9M3 20h18","Öğrenim":"M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13","Oyun":"M7 9v4M5 11h4M16 11h.01M18.5 13h.01M7 6h10a4 4 0 0 1 4 4v4a3 3 0 0 1-5.2 2L14.5 14h-5l-1.3 2A3 3 0 0 1 3 14v-4a4 4 0 0 1 4-4z"};
+function glyph(cat){const NS="http://www.w3.org/2000/svg",v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
+ v.setAttribute("viewBox","0 0 24 24");v.setAttribute("aria-hidden","true");p.setAttribute("d",GL[cat]||"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z");v.append(p);return v}
+function icon(x){const i=el("div","icon");const p=safeUrl(x.icon);
+ if(p&&/\.(png|webp|jpe?g)$/i.test(p)&&!p.includes("..")&&!/^[a-z][a-z0-9+.-]*:/i.test(p)){const m=el("img");m.src=p;m.alt="";m.loading="lazy";i.append(m)}
+ else if(x.icon)i.textContent=x.icon;
+ else i.append(glyph(x.cat));
+ i.style.setProperty("--a",x.a);i.style.setProperty("--b",x.b);return i}
 // Yalnızca göreli yol veya https:// kabul edilir
 function safeUrl(u){
  const v=String(u||"").trim();
  if(!v||/[\u0000-\u001f\\]/.test(v)||v.startsWith("//"))return "";
  if(/^[a-z][a-z0-9+.-]*:/i.test(v)&&!/^https:\/\//i.test(v))return "";
  return v}
+// İndirme linki: yalnızca .apk ile biten, göreli yol veya github.com adresi
+const REPO_OK=/^[\w.-]+\/[\w.-]+$/.test(REPO);
+const okApk=u=>/\.apk$/i.test(u.split(/[?#]/)[0])&&!u.includes("..")&&(/^https:\/\/github\.com\//i.test(u)||!/^[a-z][a-z0-9+.-]*:/i.test(u));
 function download(x){
  let url=safeUrl(x.apk);
- if(url&&REPO&&!url.includes("/"))url=`https://github.com/${REPO}/releases/download/apps/${encodeURIComponent(url)}`;
+ if(url&&REPO_OK&&!url.includes("/"))url=`https://github.com/${REPO}/releases/download/apps/${encodeURIComponent(url)}`;
+ if(url&&!okApk(url))url="";
  if(!url){const b=el("button","gold","Yakında");b.type="button";b.disabled=true;return b}
- const l=el("a","btn gold","APK indir");l.href=url;l.download="";l.rel="noopener noreferrer";return l}
+ const l=el("a","btn gold","APK indir");l.href=url;l.download="";l.rel="noopener noreferrer";l.referrerPolicy="no-referrer";return l}
 function toast(msg){
  const t=$("#toast")||toast.node;toast.node=t;
  (document.querySelector("dialog[open]")||document.body).append(t); // açık pencerenin üstünde görünsün
@@ -187,6 +353,58 @@ async function copy(text,msg){
   const a=el("textarea");a.value=text;(document.querySelector("dialog[open]")||document.body).append(a);a.select();
   let ok=false;try{ok=document.execCommand("copy")}catch{}
   a.remove();toast(ok?msg:"Kopyalanamadı, elle seçip kopyala")}}
+// Küçük QR üretici (bayt modu, düzeltme düzeyi L, sürüm 1-10). Dışarıdan kütüphane kullanmaz.
+const QR_V=[null,[7,1,19,0,0],[10,1,34,0,0],[15,1,55,0,0],[20,1,80,0,0],[26,1,108,0,0],[18,2,68,0,0],[20,2,78,0,0],[24,2,97,0,0],[30,2,116,0,0],[18,2,68,2,69]];
+const QR_AL=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+const GFE=new Array(512),GFL=new Array(256);(()=>{let v=1;for(let i=0;i<255;i++){GFE[i]=v;GFL[v]=i;v<<=1;if(v&256)v^=0x11D}for(let i=255;i<512;i++)GFE[i]=GFE[i-255]})();
+const gmul=(a,b)=>a&&b?GFE[GFL[a]+GFL[b]]:0;
+function rsEc(data,deg){let g=[1];for(let i=0;i<deg;i++){const n=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){n[j]^=g[j];n[j+1]^=gmul(g[j],GFE[i])}g=n}
+ const r=new Array(deg).fill(0);for(const b of data){const f=b^r[0];r.shift();r.push(0);for(let i=0;i<deg;i++)r[i]^=gmul(g[i+1],f)}return r}
+function qrMatrix(text){
+ const bytes=[...new TextEncoder().encode(text)];let ver=0;
+ for(let v=1;v<=10;v++){const q=QR_V[v],cap=q[1]*q[2]+q[3]*q[4],cc=v<10?8:16;if(Math.ceil((4+cc+8*bytes.length)/8)<=cap){ver=v;break}}
+ if(!ver)return null;
+ const [ec,b1,d1,b2,d2]=QR_V[ver],cap=b1*d1+b2*d2,cc=ver<10?8:16;
+ const bits=[],put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,cc);bytes.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=v<<1|bits[i+j];cw.push(v)}
+ for(let p=0xEC;cw.length<cap;p^=0xEC^0x11)cw.push(p);
+ const blocks=[],ecs=[];let o=0;
+ for(let i=0;i<b1+b2;i++){const n=i<b1?d1:d2,blk=cw.slice(o,o+n);o+=n;blocks.push(blk);ecs.push(rsEc(blk,ec))}
+ const out=[],maxd=Math.max(d1,d2);
+ for(let i=0;i<maxd;i++)blocks.forEach(b=>{if(i<b.length)out.push(b[i])});
+ for(let i=0;i<ec;i++)ecs.forEach(e=>out.push(e[i]));
+ const size=17+4*ver,m=Array.from({length:size},()=>new Array(size).fill(false)),fn=Array.from({length:size},()=>new Array(size).fill(false));
+ const set=(x,y,v)=>{m[y][x]=v;fn[y][x]=true};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size){const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4)}}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const al=QR_AL[ver];
+ for(let i=0;i<al.length;i++)for(let j=0;j<al.length;j++){if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ const fmt=mask=>{const data=1<<3|mask;let r=data;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(data<<10|r)^0x5412,g=i=>((b>>>i)&1)===1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+ fmt(0);
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=ver<<12|r;for(let i=0;i<18;i++){const c=((b>>>i)&1)===1,a=size-11+i%3,bb=Math.floor(i/3);set(a,bb,c);set(bb,a,c)}}
+ let idx=0;const total=out.length*8;
+ for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!fn[y][x]&&idx<total){m[y][x]=((out[idx>>>3]>>>(7-(idx&7)))&1)===1;idx++}}}
+ const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const apply=k=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MK[k](x,y))m[y][x]=!m[y][x]};
+ const penalty=()=>{let p=0;
+  for(let a=0;a<2;a++)for(let i=0;i<size;i++){let run=1;for(let j=1;j<size;j++){const c=a?m[j][i]:m[i][j],q=a?m[j-1][i]:m[i][j-1];if(c===q){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+  for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+  const pat=[1,0,1,1,1,0,1];
+  for(let a=0;a<2;a++)for(let i=0;i<size;i++)for(let j=0;j<=size-7;j++){let ok=true;for(let k=0;k<7;k++){const c=a?m[j+k][i]:m[i][j+k];if((c?1:0)!==pat[k]){ok=false;break}}
+   if(ok){const light=(s0,e0)=>{for(let k=s0;k<e0;k++){if(k<0||k>=size)continue;if(a?m[k][i]:m[i][k])return false}return true};if(light(j-4,j)||light(j+7,j+11))p+=40}}
+  let dark=0;for(const r of m)for(const c of r)if(c)dark++;return p+Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10};
+ let best=0,bp=Infinity;for(let k=0;k<8;k++){apply(k);fmt(k);const p=penalty();if(p<bp){bp=p;best=k}apply(k)}
+ apply(best);fmt(best);return m}
+function qrSvg(text){const m=qrMatrix(text);if(!m)return null;const n=m.length,NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg"),bg=document.createElementNS(NS,"rect"),p=document.createElementNS(NS,"path");
+ sv.setAttribute("viewBox",`0 0 ${n+8} ${n+8}`);sv.setAttribute("role","img");sv.setAttribute("aria-label","APK indirme QR kodu");sv.setAttribute("class","qr");sv.setAttribute("shape-rendering","crispEdges");
+ bg.setAttribute("width",n+8);bg.setAttribute("height",n+8);bg.setAttribute("fill","#fff");
+ let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+4} ${y+4}h1v1h-1z`;
+ p.setAttribute("d",d);p.setAttribute("fill","#000");sv.append(bg,p);return sv}
 function list_(title,items){const f=document.createDocumentFragment();if(!items||!items.length)return f;
  const ul=el("ul");items.forEach(i=>ul.append(el("li","",i)));f.append(el("h3","",title),ul);return f}
 function button(text,fn,cls){const b=el("button",cls,text);b.type="button";b.onclick=fn;return b}
@@ -196,37 +414,90 @@ function open_(x){
  const share=button("Paylaş",async()=>{
   if(navigator.share){try{await navigator.share({title:x.name,url:location.href});return}catch(e){if(e.name==="AbortError")return}}
   copy(location.href,"Bağlantı kopyalandı")});
- row.append(download(x),share,button("Kapat",()=>d.close()));
- d.replaceChildren(icon(x),el("h2","",x.name),el("div","meta",`${x.cat} · Sürüm ${x.ver} · ${x.size}`),el("p","",x.desc),tags,list_("Özellikler",x.features),list_("Sürüm notları",x.changelog));
+ const dl=download(x);row.append(dl,favBtn(x,true),share,button("Kapat",()=>d.close()));
+ d.replaceChildren(icon(x),el("h2","",x.name),el("div","meta",`${x.cat} · Sürüm ${x.ver}`),el("p","",x.desc),tags,list_("Özellikler",x.features),list_("Sürüm notları",x.changelog));
  if(x.sha){const box=el("div","sha");box.append(el("code","","SHA-256: "+x.sha),button("Özeti Kopyala",()=>copy(x.sha,"SHA-256 kopyalandı")));d.append(box)}
- row.style.marginTop="18px";d.append(row);d.showModal();d.scrollTop=0}
+
+ if(dl.tagName==="A"&&/^https:\/\//.test(dl.href)&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const q=qrSvg(dl.href);if(q){const b=el("div","qrbox");b.append(q,el("p","meta","Telefonunla tara, APK doğrudan iner."));d.append(b)}}
+ const rel=APPS.filter(a=>a!==x&&a.cat===x.cat).slice(0,4);
+ if(rel.length){d.append(el("h3","","Aynı kategoriden"));const rr=el("div","tags");rel.forEach(a=>rr.append(button(a.name,()=>open_(a),"chip")));d.append(rr)}
+ row.style.marginTop="18px";d.append(row);history.replaceState(null,"",slug(x));if(!d.open)d.showModal();d.scrollTop=0}
+let shown=PAGE;
+// Favoriler (yalnızca bu tarayıcıda saklanır)
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const favs=new Set();let favCount=null;
+try{const a=JSON.parse(lsGet("fav")||"[]");if(Array.isArray(a))a.slice(0,500).forEach(n=>{if(typeof n==="string"&&APPS.some(x=>x.name===n))favs.add(n)})}catch{}
+function toggleFav(n){favs.has(n)?favs.delete(n):favs.add(n);lsSet("fav",JSON.stringify([...favs]));if(favCount)favCount.textContent=String(favs.size);if(cat==="♥")render()}
+function favBtn(x,inline){const b=el("button","fav"+(inline?" inline":""));b.type="button";
+ const sync=()=>{const on=favs.has(x.name);b.textContent=on?"♥":"♡";b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",x.name+(on?" favorilerden çıkar":" favorilere ekle"));b.classList.toggle("on",on)};
+ b.onclick=e=>{e.stopPropagation();toggleFav(x.name);sync()};sync();return b}
+const isNew=x=>x.added&&(Date.now()-Date.parse(x.added))/864e5<=30&&Date.parse(x.added)<=Date.now()+864e5;
 function render(){
- const q=$("#q").value.toLocaleLowerCase("tr");
- const list=APPS.filter(x=>(cat==="Tümü"||x.cat===cat)&&(x.name+" "+x.desc).toLocaleLowerCase("tr").includes(q));
- const by=$("#sort").value;
+ const q=$("#q").value.toLocaleLowerCase("tr").trim(),by=$("#sort").value;
+ const list=APPS.filter(x=>(cat==="Tümü"||(cat==="♥"?favs.has(x.name):x.cat===cat))&&(x.name+" "+x.desc+" "+x.cat).toLocaleLowerCase("tr").includes(q));
  if(by==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"tr"));
- if(by==="new")list.sort((a,b)=>String(b.added||"").localeCompare(String(a.added||"")));
- $("#grid").replaceChildren(...list.map(x=>{
+ if(by==="new")list.sort((a,b)=>b.added.localeCompare(a.added));
+ const part=list.slice(0,shown);
+ $("#grid").replaceChildren(...part.map(x=>{
   const c=el("article","card"),top=el("div","top"),t=el("div"),row=el("div","row"),more=el("button","","İncele");
-  t.append(el("h3","",x.name),el("div","meta",`${x.cat} · ${x.size}`));top.append(icon(x),t);
+  more.type="button";const mt=el("div","meta",x.cat);if(isNew(x))mt.append(el("span","badge","YENİ"));t.append(el("h3","",x.name),mt);top.append(icon(x),t);
   more.onclick=()=>open_(x);row.append(download(x),more);
-  c.append(top,el("p","",x.desc),row);return c}));
- $("#empty").hidden=list.length>0}
-["Tümü",...new Set(APPS.map(x=>x.cat))].forEach(n=>{
- const b=el("button","",n);b.setAttribute("aria-pressed",n===cat);
- b.onclick=()=>{cat=n;document.querySelectorAll("#cats button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()};
+  c.append(top,el("p","",x.desc),row,favBtn(x));return c}));
+ $("#count").textContent=list.length?`${list.length} uygulama`:"";
+ $("#empty").textContent=cat==="♥"?"Henüz favorin yok. Kartlardaki ♡ simgesine dokun.":(APPS.length?"Bu aramada veya kategoride henüz uygulama yok.":"İlk uygulamalar çok yakında, inşallah.");
+ $("#empty").hidden=list.length>0;
+ const rest=list.length-part.length,m=$("#more");
+ m.replaceChildren();m.hidden=rest<=0;
+ if(rest>0)m.append(button(`Daha fazla göster (${rest})`,()=>{shown+=PAGE;render()}))}
+const reset=()=>{shown=PAGE;render()};
+[...new Set(["Tümü",...CATS,...APPS.map(x=>x.cat)])].forEach(n=>{
+ const b=el("button","",n),k=n==="Tümü"?APPS.length:APPS.filter(x=>x.cat===n).length;
+ b.type="button";b.dataset.c=n;b.setAttribute("aria-pressed",n===cat);b.append(el("small","",String(k)));
+ b.onclick=()=>{cat=n;document.querySelectorAll("#cats button").forEach(o=>o.setAttribute("aria-pressed",o===b));reset()};
  $("#cats").append(b)});
-$("#q").oninput=render;
-$("#sort").onchange=render;
-if(/^[\w.-]+\/[\w.-]+$/.test(REPO)){$("#releases").href=`https://github.com/${REPO}/releases/tag/apps`;$("#releases").hidden=false}
+{const b=el("button","","♥ Favoriler");b.type="button";b.dataset.c="♥";favCount=el("small","",String(favs.size));b.append(favCount);b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{cat="♥";document.querySelectorAll("#cats button").forEach(o=>o.setAttribute("aria-pressed",o===b));reset()};$("#cats").append(b)}
+document.querySelectorAll(".cc").forEach(c=>{
+ const n=c.dataset.cat,k=APPS.filter(x=>x.cat===n).length;
+ c.querySelector("em").textContent=k?`${k} UYGULAMA`:"YAKINDA";
+ c.onclick=()=>{
+  if(!k){toast("Bu kategoride uygulamalar çok yakında, inşallah.");return}
+  const b=[...document.querySelectorAll("#cats button")].find(o=>o.dataset.c===n);if(b)b.click();
+  $("#uygulamalar").scrollIntoView({behavior:"smooth"})}});
+// Cihaza özel bilgi ve klavye kısayolu
+const ua=navigator.userAgent,dev=/Android/i.test(ua)?"android":(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"ios":"pc";
+const NOTE={android:"Android cihazdasın: \"APK indir\" butonuna dokunman yeterli.",ios:"iPhone veya iPad'de APK kurulamaz. Bu uygulamalar yalnızca Android içindir.",pc:"Bilgisayardasın: APK'yı indirip telefonuna aktarman, sonra telefonda açman gerekir."};
+if(APPS.length){$("#devnote").textContent=NOTE[dev];$("#devnote").hidden=false}
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+ $("#q").placeholder="Uygulama ara...  ( / )";
+ addEventListener("keydown",e=>{const t=document.activeElement&&document.activeElement.tagName;
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(t)){e.preventDefault();$("#q").focus()}
+  if(e.key==="Escape"&&document.activeElement===$("#q")){$("#q").value="";$("#q").blur();reset()}})}
+$("#q").oninput=reset;
+$("#sort").onchange=reset;
+$("#shareSite").onclick=async()=>{
+ const u=location.href.split("#")[0];
+ if(navigator.share){try{await navigator.share({title:"Dârü'l-Store",text:"Sitemizi Allah rızası için paylaş, herkes istifade etsin.",url:u});return}catch(e){if(e.name==="AbortError")return}}
+ copy(u,"Site bağlantısı kopyalandı")};
 $("#copymail").onclick=()=>copy("afoystudios@gmail.com","E-posta adresi kopyalandı");
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{
  if(e.target!==d)return;const r=d.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
 const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;$("#progress").style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`};
 addEventListener("scroll",progress,{passive:true});addEventListener("resize",progress);
-$("#see").onclick=()=>open_(APPS[0]);
+const hero=APPS.find(x=>x.featured)||APPS[0];
+if(hero){const fi=icon(hero);fi.id="fi";$("#fi").replaceWith(fi);$("#fn").textContent=hero.name;$("#fd").textContent=hero.desc;$("#see").onclick=()=>open_(hero)}
+else{
+ document.querySelector(".feature small").textContent="YAKINDA";
+ const fi=icon({icon:"✦",a:"hsl(42 70% 52%)",b:"hsl(30 70% 24%)"});fi.id="fi";$("#fi").replaceWith(fi);
+ $("#fn").textContent="İlk uygulamalar yolda";$("#fd").textContent="Yeni uygulamalar eklendikçe burada görünecek, inşallah.";$("#see").style.display="none"}
+// Paylaşılabilir bağlantı: #app=Ad
+const slug=x=>"#app="+encodeURIComponent(x.name);
+$("#detail").addEventListener("close",()=>{if(location.hash.startsWith("#app="))history.replaceState(null,"",location.pathname+location.search)});
 render();
+if(!APPS.length){document.querySelector(".tools").style.display="none";$("#empty").textContent="İlk uygulamalar çok yakında, inşallah.";$("#empty").hidden=false}
+try{const m=location.hash.match(/^#app=(.+)$/);if(m){const n=decodeURIComponent(m[1]),x=APPS.find(a=>a.name===n);if(x)open_(x)}}catch{}
 
 const DEF="#e8c27a";
 const COLORS=["#e8c27a","#ef4444","#f97316","#eab308","#84cc16","#22c55e","#10b981","#14b8a6","#06b6d4","#0ea5e9","#3b82f6","#6366f1","#8b5cf6","#a855f7","#d946ef","#ec4899","#f43f5e","#a16207","#64748b","#ffffff","#111111","#800020","#1e3a8a","#065f46"];
@@ -235,7 +506,8 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const hex=c=>"#"+c.map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
 const lum=h=>rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
 const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
-let accent=store.get("renk")||DEF, mode=store.get("mod")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+const savedMode=store.get("mod");
+let accent=store.get("renk")||DEF, mode=(savedMode==="light"||savedMode==="dark")?savedMode:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
 if(!/^#[0-9a-f]{6}$/i.test(accent))accent=DEF;
 function paint(){
  const root=document.documentElement,bg=mode==="light"?"#f7f5f1":"#08090d",to=mode==="light"?0:255;
@@ -259,6 +531,48 @@ document.querySelector("#mode").onclick=()=>{mode=mode==="light"?"dark":"light";
 paint();
 progress();
 
+// Fare ışığı ve takip eden SVG (yalnızca fareli cihazlarda, hareket azaltma kapalıyken)
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const root=document.documentElement,cur=$("#cursor");let tx=0,ty=0,cx=0,cy=0,run=false;
+ const loop=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx-17}px,${cy-17}px)`;
+  if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)requestAnimationFrame(loop);else run=false};
+ addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;
+  tx=e.clientX;ty=e.clientY;root.style.setProperty("--mx",tx+"px");root.style.setProperty("--my",ty+"px");
+  root.classList.add("lit");
+  const t=e.target.closest&&e.target.closest(".card,.cc,.steps div,details,.feature,.note");
+  if(t){const r=t.getBoundingClientRect();t.style.setProperty("--x",tx-r.left+"px");t.style.setProperty("--y",ty-r.top+"px")}
+  root.classList.toggle("hov",!!(e.target.closest&&e.target.closest("a,button,summary,input,select")));
+  if(!run){run=true;requestAnimationFrame(loop)}});
+ document.addEventListener("pointerleave",()=>root.classList.remove("lit"));
+}
+
+
+// ---- Ek özellikler ----
+{
+ document.querySelector("#yr").textContent=String(new Date().getFullYear());
+ const catN=new Set([...CATS,...APPS.map(x=>x.cat)]).size;
+ const items=[{v:APPS.length,t:"Yakında",l:"Uygulama"},{v:catN,l:"Kategori"},{t:"₺0",l:"Ücret"},{t:"0",l:"Üyelik"}];
+ const box=$("#stats"),calmOn=()=>document.documentElement.hasAttribute("data-calm")||matchMedia("(prefers-reduced-motion:reduce)").matches;
+ items.forEach(it=>{const d=el("div"),b=el("b","",it.v?String(it.v):(it.t||String(it.v)));d.append(b,el("span","",it.l));box.append(d);it.node=b});
+ const run=()=>items.forEach(it=>{if(!it.v||calmOn())return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/900);it.node.textContent=String(Math.round(it.v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+ if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();o.disconnect()}});o.observe(box)}
+ // menüde bulunduğun bölümü vurgula + yukarı çık düğmesi
+ const ids=["kategoriler","uygulamalar","neden","indirme","kurulum","sorular","iletisim"],up=$("#up");let tick=false;
+ const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;let cur="";
+  for(const id of ids){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=160)cur=id}
+  document.querySelectorAll(".links a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+cur));
+  up.classList.toggle("show",scrollY>700)})};
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+ up.onclick=()=>scrollTo({top:0,behavior:calmOn()?"auto":"smooth"});
+ // bağlantı durumu
+ addEventListener("offline",()=>toast("İnternet bağlantısı yok"));
+ addEventListener("online",()=>toast("Bağlantı geri geldi"));
+ // animasyon tercihi
+ const calm=$("#calm"),root=document.documentElement;
+ const setCalm=v=>{v?root.setAttribute("data-calm",""):root.removeAttribute("data-calm");calm.checked=v};
+ setCalm(lsGet("calm")==="1");
+ calm.onchange=()=>{setCalm(calm.checked);lsSet("calm",calm.checked?"1":"0")};
+}
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}));
  document.querySelectorAll("section,.feature").forEach(e=>{e.classList.add("reveal");io.observe(e)})}
 </script>
